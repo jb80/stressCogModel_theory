@@ -23,7 +23,7 @@ Figures for the combining arousal, cognitive metrics, population, network type
 and outcomes (resources, extraction, time to collapse)
 
 """
-os.chdir('/Users/jbaggio/Documents/AAA_Study/AAA_Work/A_StressCog_DRMS/StressCog_Model/ModelOutcome/')
+os.chdir('/FilePath/ModelOutcome/')
 
 modlt = pickle.load(open('Longterm_res.p', 'rb'))
 moddyn = pickle.load(open('DynamicsExamples.p', 'rb'))
@@ -75,7 +75,7 @@ Main Figures
 '''
 
 # change directory to where figures will be stored
-os.chdir('/Users/jbaggio/Documents/AAA_Study/AAA_Work/A_StressCog_DRMS/StressCog_Model/Figures/MainPaper')
+os.chdir('/FilePath/Figures/MainPaper')
 sns.set(context='paper', style='white', palette='colorblind', font='Times', font_scale=2)
 
 '''
@@ -309,7 +309,7 @@ plt.savefig('Figure4_Strategies.pdf',bbox_inches='tight')
 Supplementary Figures - Model Outcomes based on input parameters.  
 
 '''
-os.chdir('/Users/jbaggio/Documents/AAA_Study/AAA_Work/A_StressCog_DRMS/StressCog_Model/Figures/Supplementary')
+os.chdir('/FilePath/Figures/Supplementary')
 
 
 def midpoint_bins(data, column, new_column, bins=10, decimals=2):
