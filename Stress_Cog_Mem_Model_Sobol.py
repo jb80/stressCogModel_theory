@@ -870,7 +870,7 @@ for grsize in grsizes:
         pr +=1
 
 #draw the networks and save them
-os.chdir('/Users/jbaggio/Documents/AAA_Study/AAA_Work/A_StressCog_DRMS/StressCog_Model/Figures/Networks')
+os.chdir('/FilePath/Figures/Networks')
 for key in netdict:
     print(key)
     print(len(netdict[key].nodes))
@@ -883,21 +883,9 @@ for key in netdict:
     plt.close()
 
 """
-To Sobol or not to Sobol? The effects of sampling schemes in systems biology applications
 
-Sobol sequences are a particularly common example of low- discrepancy sequences.
-Low-discrepancy sequences (also known as quasi-random sequences) are deterministic sequences of numbers that converge quickly to a uniform distribution. 
-Discrepancy refers to a measure of the deviation of a point set from a uniform distribution [16,17]. 
-These sequences have better uniformity properties than ran- dom or pseudo-random samples [10]. 
-Further, since these sequences are deterministic, computational experiments are much more easily reproducible. 
-Identical Sobol samples can be generated without requiring any knowledge other than sample size, 
-whereas generating identical random samples requires knowledge of the random number generator and seed.
+Simulation Run starts
 
-[10]  S. Kucherenko, D. Albrecht, A. Saltelli, Exploring multi-dimensional spaces: A comparison of latin hypercube and quasi Monte Carlo sampling techniques, 2015,ArXiv, 1505.02350.
-[16] H. Niederreiter, CBMS-NSF Regional conference series in applied mathematics: 63, in: RandOm Number Generation and Quasi-Monte Carlo Methods, Society for Industrial and Applied Mathematics, 1992, http://dx.doi.org/10.1137/1. 9781611970081.
-[17] M. Drmota, R.F. Tichy, Discrepancy of sequences, in: M. Drmota, R.F. Tichy (Eds.), Sequences, Discrepancies and Applications, in: Lecture Notes in Mathematics, 1651, Springer, 1997, http://dx.doi.org/10.1007/BFb0093404.
-
-Note: reps = 100 works in a shot for pop = 5 and 10, but when pop = 25 and 50 on a MacOS M1 with 32GB memory, one needs to lower
 """
 
 
@@ -968,7 +956,7 @@ model_result_core = Parallel(n_jobs=num_cores, verbose = 10)(delayed(run_simulat
 modres_longterm =  pd.concat([x['long_term'] for x in model_result_core], ignore_index=True)
 modres_time = pd.concat([x['trajectory'] for x in model_result_core if not x['trajectory'].empty], ignore_index=True)
 
-os.chdir('/Users/jbaggio/Documents/AAA_Study/AAA_Work/A_StressCog_DRMS/StressCog_Model/ModelOutcome')
+os.chdir('/FilePath/ModelOutcome')
 
 #pickle and save the resulting model results and theparameters
 pickle.dump(modres_longterm, open('Longterm_res'  + '.p', 'wb'))
